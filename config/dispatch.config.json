@@ -1,0 +1,105 @@
+{
+  "app": {
+    "title": "公交调度指挥中心",
+    "wallTitle": "多线路全天班次甘特调度墙",
+    "operator": "值班调度员"
+  },
+  "seed": 20261211,
+  "service": {
+    "dayStartMin": 300,
+    "dayEndMin": 1440
+  },
+  "generation": {
+    "generatedRoutes": 30,
+    "firstDepartureMin": 335,
+    "lastDepartureMin": 1390,
+    "morningPeak": [450, 530],
+    "eveningPeak": [1050, 1130],
+    "peakHeadwayMin": [8, 15],
+    "earlyHeadwayMin": [22, 40],
+    "offHeadwayMin": [48, 80],
+    "lateHeadwayMin": [40, 70],
+    "tripDurationMin": [36, 80]
+  },
+  "defaultSpareCapacity": 4,
+  "palette": [
+    "#38bdf8", "#34d399", "#fbbf24", "#f472b6", "#a78bfa",
+    "#fb923c", "#22d3ee", "#a3e635", "#f87171", "#2dd4bf",
+    "#818cf8", "#facc15", "#4ade80", "#e879f9", "#60a5fa",
+    "#f97316", "#14b8a6", "#c084fc", "#fda4af", "#93c5fd"
+  ],
+  "namePools": {
+    "routeNumbers": ["1路", "2路", "3路", "5路", "8路", "12路", "15路", "18路", "24路", "28路", "36路", "42路", "55路", "67路", "88路", "101路", "108路", "118路", "126路", "137路", "152路", "168路", "178路", "201路", "226路", "258路", "301路", "328路", "366路", "401路", "456路", "501路", "528路", "601路", "666路", "701路", "728路", "801路", "858路", "901路", "K1快线", "K2快线", "K8快线", "夜1路", "夜2路", "夜3路"],
+    "places": ["东关枢纽", "西关客运", "南城车站", "北桥总站", "中央广场", "人民广场", "东湖公园", "高新区", "大学城北", "高铁东站", "国际会展", "人民医院", "体育中心", "滨江码头", "空港新城", "经济开发区", "文华学院", "市科技馆", "老街口", "工业园"]
+  },
+  "specialRoutes": [
+    {
+      "routeId": "R-NH01",
+      "code": "南环",
+      "name": "南环环线",
+      "kind": "环线",
+      "from": "南环枢纽站",
+      "to": "南环枢纽站",
+      "loop": true,
+      "palette": "#34d399",
+      "trafficControl": null,
+      "spareCapacity": 8
+    },
+    {
+      "routeId": "R-JG01",
+      "code": "JG-01",
+      "name": "中山大道管制线",
+      "kind": "主干线",
+      "from": "东关枢纽站",
+      "to": "西关客运站",
+      "palette": "#f87171",
+      "trafficControl": {
+        "active": true,
+        "status": "CONTROLLED",
+        "reason": "中山大道东段临时交通管制，车流间断放行",
+        "segment": "中山大道·解放大道—建设路段",
+        "updatedAt": "2026-12-11T07:40:00+08:00"
+      },
+      "spareCapacity": 5
+    },
+    {
+      "routeId": "R-CAP0",
+      "code": "JL-00",
+      "name": "空港运力清零线",
+      "kind": "主干线",
+      "from": "高铁东站",
+      "to": "机场航站楼",
+      "palette": "#fbbf24",
+      "trafficControl": null,
+      "spareCapacity": 0
+    },
+    {
+      "routeId": "R-CAP1",
+      "code": "BH-01",
+      "name": "北环快线",
+      "kind": "快线",
+      "from": "北桥总站",
+      "to": "高新区管委会",
+      "palette": "#60a5fa",
+      "trafficControl": null,
+      "spareCapacity": 1
+    }
+  ],
+  "viewports": [
+    { "id": "ultrawide", "label": "超宽拼接屏 3440×1440", "width": 3440, "height": 1440 },
+    { "id": "wide", "label": "常规横屏 1920×1080", "width": 1920, "height": 1080 },
+    { "id": "laptop", "label": "笔记本横屏 1366×768", "width": 1366, "height": 768 },
+    { "id": "tablet-portrait", "label": "走廊竖屏 768×1024", "width": 768, "height": 1024 },
+    { "id": "phone-portrait", "label": "竖屏终端 390×844", "width": 390, "height": 844 }
+  ],
+  "thresholds": {
+    "firstPaintBytes": 125952,
+    "heapGrowthBytes": 12582912,
+    "reflowP90Ms": 20,
+    "resizeCycles": 8,
+    "maxOverlapPairs": 0,
+    "maxHorizontalOverflowPx": 1,
+    "clsOptimizedMax": 0.12,
+    "reflowSamples": 24
+  }
+}

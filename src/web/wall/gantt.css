@@ -1,0 +1,280 @@
+/* 调度墙甘特包样式：超宽/横屏/竖屏统一盒模型，任何宽度下不横向溢出。 */
+
+.wall-app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* 容器查询锚点：折栏断点只依赖调度墙自身宽度，与视口/拼接形态解耦 */
+  container: wall / inline-size;
+  --label-w: 172px;
+  --bar-h: 20px;
+  --bar-gap: 3px;
+}
+
+.wall-topbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(13, 22, 43, 0.96), rgba(13, 22, 43, 0.82));
+  backdrop-filter: blur(8px);
+  z-index: 30;
+}
+.wall-title-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.wall-title-group h1 { margin: 0; font-size: 17px; letter-spacing: 1.5px; font-weight: 800; white-space: nowrap; }
+.wall-sub { margin: 3px 0 0; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.vp-readout { font-family: var(--mono); font-size: 11.5px; color: var(--text-faint); }
+.btn-back { padding: 8px 12px; font-size: 12.5px; }
+
+.wall-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.segmented {
+  display: inline-flex; padding: 3px; gap: 2px; border-radius: 12px;
+  border: 1px solid var(--line-strong); background: rgba(7, 13, 26, 0.7);
+}
+.seg-btn {
+  display: inline-flex; align-items: center; gap: 7px; border: 0; cursor: pointer;
+  background: transparent; color: var(--text-dim); font-size: 12.5px; font-weight: 700;
+  padding: 7px 12px; border-radius: 9px; white-space: nowrap;
+  transition: background .14s ease, color .14s ease, box-shadow .14s ease;
+}
+.seg-btn:hover { color: var(--text); }
+.seg-btn[aria-selected="true"] {
+  color: #04222c; background: linear-gradient(135deg, #67e8f9, #22d3ee);
+  box-shadow: 0 6px 18px rgba(34, 211, 238, 0.3);
+}
+.seg-btn.seg-legacy[aria-selected="true"] {
+  color: #2b0d0d; background: linear-gradient(135deg, #fca5a5, #f87171);
+  box-shadow: 0 6px 18px rgba(248, 113, 113, 0.3);
+}
+.seg-dot { width: 8px; height: 8px; border-radius: 3px; display: inline-block; }
+.seg-dot-grid { background: currentColor; opacity: .85; }
+.seg-dot-dyn { background: currentColor; border-radius: 50%; }
+.seg-dot-legacy { background: currentColor; transform: rotate(45deg); border-radius: 1px; }
+
+.legacy-banner {
+  flex: 0 0 auto; padding: 8px 16px; font-size: 12.5px; color: #fecaca;
+  background: linear-gradient(90deg, rgba(127, 29, 29, 0.85), rgba(127, 29, 29, 0.55));
+  border-bottom: 1px solid rgba(248, 113, 113, 0.4);
+}
+
+.wall-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;          /* 优化路径：任何宽度都不允许横向滚动 */
+  scrollbar-gutter: stable;    /* 常驻滚动条槽，避免滚动条出现/消失导致整墙横跳 */
+  overscroll-behavior: contain;
+}
+.wall-app[data-mode="legacy"] .wall-scroll { overflow-x: auto; } /* 重演路径刻意保留旧系统横滚 */
+
+.wall-loading { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 80px 20px; color: var(--text-dim); }
+
+.gantt { padding: 12px 16px 48px; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+
+/* 时间轴行与线路行共用同一两列轨道模板 => 标签列/时间列严格对齐 */
+.axis-row, .route-row {
+  display: grid;
+  grid-template-columns: var(--label-w) minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+  min-width: 0;
+}
+.axis-row {
+  position: sticky; top: -1px; z-index: 24;
+  background: linear-gradient(180deg, rgba(7, 13, 26, 0.98) 70%, rgba(7, 13, 26, 0.82));
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.axis-corner {
+  display: flex; align-items: center; padding: 0 10px;
+  font-size: 12px; font-weight: 800; letter-spacing: 1px; color: var(--text-dim);
+  border-right: 1px solid var(--line);
+  white-space: nowrap; overflow: hidden;
+}
+.axis-corner em { font-style: normal; color: var(--text-faint); font-weight: 500; }
+.axis-track { position: relative; height: 26px; min-width: 0; }
+.tick {
+  position: absolute; top: 2px; transform: translateX(-50%);
+  font-family: var(--mono); font-size: 10.5px; color: var(--text-faint);
+  white-space: nowrap; pointer-events: none;
+}
+.tick.tick-edge-start { transform: translateX(0); }
+.tick.tick-edge-end { transform: translateX(-100%); }
+
+.grid-lines { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.hour-line { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(125, 166, 255, 0.10); }
+.hour-line.hour-major { background: rgba(125, 166, 255, 0.22); }
+
+/* ---------- 线路标签 ---------- */
+.route-block { min-width: 0; scroll-margin-top: 64px; }
+.lane-label {
+  position: sticky; left: 0; z-index: 6;
+  display: flex; align-items: center; gap: 9px;
+  padding: 7px 9px; border-radius: var(--radius-sm);
+  background: linear-gradient(160deg, var(--panel-2), rgba(17, 28, 51, 0.92));
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--rc, #38bdf8);
+  min-width: 0;
+}
+.lane-chip {
+  flex: 0 0 auto; min-width: 44px; max-width: 74px;
+  border: 0; cursor: pointer; font-weight: 800; font-size: 12.5px;
+  padding: 6px 7px; border-radius: 8px; color: #06121f;
+  background: var(--rc, #38bdf8);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.lane-chip.text-chip {
+  color: var(--rc, #38bdf8);
+  background: color-mix(in srgb, var(--rc, #38bdf8) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--rc, #38bdf8) 55%, transparent);
+}
+.lane-meta { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.lane-name { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lane-sub { font-size: 10.5px; color: var(--text-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lane-state { margin-left: auto; flex: 0 0 auto; }
+.lane-state .pill { font-size: 10.5px; padding: 2px 7px; }
+.route-block.flash .lane-label { animation: route-flash 1.4s ease; }
+@keyframes route-flash {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+  25% { box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.55); border-color: var(--cyan); }
+}
+
+/* ---------- 轨道通用 ---------- */
+.lane-track { position: relative; min-width: 0; border-radius: var(--radius-sm); }
+.lane-track::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: rgba(10, 18, 36, 0.42); border: 1px solid rgba(125, 166, 255, 0.08);
+  pointer-events: none;
+}
+.bar {
+  position: relative; z-index: 2;
+  display: flex; align-items: center;
+  border: 0; padding: 0; margin: 0; cursor: pointer;
+  border-radius: 4px;
+  color: #04121c;
+  font-family: var(--mono); font-size: 10px; font-weight: 700;
+  overflow: hidden; white-space: nowrap;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--rc, #38bdf8) 92%, white 8%),
+    color-mix(in srgb, var(--rc, #38bdf8) 72%, #0b1220 12%));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10), 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: box-shadow .1s ease, filter .1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.bar[data-dir="1"] {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--rc, #38bdf8) 62%, #0b1220 18%),
+    color-mix(in srgb, var(--rc, #38bdf8) 44%, #0b1220 30%));
+  color: #eaf4ff;
+}
+.bar:hover { filter: brightness(1.18); z-index: 8; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75), 0 4px 14px rgba(0, 0, 0, 0.5); }
+.bar.selected { z-index: 9; outline: 2px solid #fff; outline-offset: 1px; box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.45); }
+.bar-label { padding: 0 4px; pointer-events: none; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.18); }
+.bar[data-dir="1"] .bar-label { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+
+/* ---------- 路径一：声明式容器查询 + 预设分钟网格轨道 ---------- */
+.lane-track.grid-engine {
+  display: grid;
+  grid-template-columns: repeat(var(--minutes, 1140), minmax(0, 1fr));
+  grid-auto-rows: var(--bar-h);
+  grid-auto-flow: row;
+  column-gap: 0;
+  row-gap: var(--bar-gap);
+  align-content: start;
+  padding: 7px 2px;
+}
+.lane-track.grid-engine > .grid-lines { z-index: 0; }
+.lane-track.grid-engine .bar { min-width: 0; width: auto; height: 100%; }
+
+/* ---------- 路径二：RO 集中测算 + 批量绝对几何 ---------- */
+.lane-track.dyn-engine { padding: 7px 2px; }
+.bar-dyn { position: absolute; }
+
+/* ---------- 旧系统重演：写死宽度 + 交错读写 ---------- */
+.legacy-canvas { position: relative; width: 3420px; /* 1140 分钟 × 3px/分，列宽写死 */ }
+.bar-legacy { position: absolute; }
+.wall-app[data-mode="legacy"] .route-row { grid-template-columns: 120px minmax(0, 1fr); }
+.wall-app[data-mode="legacy"] .lane-label { --label-w: 120px; }
+
+/* ---------- 线路车次清单（窄屏/点按兜底） ---------- */
+.trip-sheet {
+  margin-top: 7px; margin-left: calc(var(--label-w) + 10px);
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: rgba(13, 22, 43, 0.9); padding: 10px 12px;
+}
+.sheet-head { font-size: 12px; color: var(--text-dim); margin-bottom: 8px; }
+.sheet-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; max-height: 240px; overflow-y: auto; }
+.sheet-trip {
+  display: flex; align-items: center; gap: 8px; border: 1px solid var(--line);
+  background: var(--panel-2); border-radius: 8px; padding: 7px 10px; cursor: pointer;
+  font-size: 12px; text-align: left;
+}
+.sheet-trip:hover { border-color: var(--cyan); }
+.sheet-trip .num { font-family: var(--mono); font-weight: 700; color: var(--cyan); }
+.sheet-trip .sheet-tag { color: var(--text-faint); font-size: 11px; }
+.sheet-trip .sheet-go { margin-left: auto; color: var(--amber); font-weight: 700; font-size: 11.5px; }
+
+/* ---------- Toast ---------- */
+#toast-host { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 120; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+.toast {
+  padding: 10px 18px; border-radius: 11px; font-size: 13px; font-weight: 700;
+  background: rgba(17, 28, 51, 0.96); border: 1px solid var(--line-strong); box-shadow: var(--shadow);
+  animation: toast-in .18s ease;
+}
+.toast.ok { border-color: rgba(52, 211, 153, 0.55); color: #6ee7b7; }
+.toast.err { border-color: rgba(248, 113, 113, 0.6); color: #fca5a5; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 容器查询折栏断点 ---------- */
+@container wall (max-width: 1560px) {
+  .wall-app { --label-w: 148px; }
+  .wall-title-group h1 { font-size: 16px; }
+}
+@container wall (max-width: 1200px) {
+  .wall-app { --label-w: 128px; }
+  .bar-label { font-size: 9.5px; }
+  .seg-btn { padding: 7px 10px; font-size: 12px; }
+  .tick { font-size: 10px; }
+}
+@container wall (max-width: 1024px) {
+  .wall-app { --label-w: 104px; }
+  .lane-sub { display: none; }
+  .lane-state { display: none; }
+  .tick.tick-odd { display: none; }
+  .wall-topbar { padding: 9px 12px; }
+  .gantt { padding: 10px 12px 40px; gap: 8px; }
+}
+@container wall (max-width: 760px) {
+  .wall-app { --label-w: 86px; }
+  .lane-chip { min-width: 38px; max-width: 56px; font-size: 11.5px; padding: 5px 5px; }
+  .lane-name { font-size: 11.5px; }
+  .bar-label { display: none; }
+  .tick:not(.tick-3) { display: none; }
+  .axis-corner em { display: none; }
+  .wall-controls { width: 100%; }
+  .segmented { flex: 1; }
+  .seg-btn { flex: 1; justify-content: center; padding: 8px 6px; }
+  .trip-sheet { margin-left: 0; }
+}
+@container wall (max-width: 430px) {
+  .wall-app { --label-w: 64px; }
+  .lane-label { gap: 6px; padding: 6px 6px; }
+  .lane-chip { min-width: 34px; }
+  .lane-name { font-size: 11px; }
+  .gantt { padding: 8px 8px 36px; }
+  .axis-row, .route-row { gap: 7px; }
+  .wall-title-group h1 { font-size: 14.5px; letter-spacing: .5px; }
+  .btn-back .btn-label, #refresh-wall .btn-label { display: none; }
+  #refresh-wall { padding: 8px 10px; }
+  .wall-sub #wall-seed { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-block.flash .lane-label { animation: none; }
+  .toast { animation: none; }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "bus-dispatch-wall",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "公交调度墙（超宽/横屏/竖屏零重叠折栏甘特）与车次临调端：零依赖单机服务 + 可控种子排班 + 封存临调单",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "serve": "node server/server.js",
+    "test": "node --test test/",
+    "verify:api": "node scripts/verify-adjust-api.mjs",
+    "verify:budget": "node scripts/check-budget.mjs",
+    "verify:layout": "node scripts/verify-layout.mjs",
+    "verify": "node scripts/verify-all.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  },
+  "license": "MIT"
+}

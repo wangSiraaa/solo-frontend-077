@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>公交调度指挥中心 · 线路概览</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2322d3ee'/%3E%3Cpath d='M7 5h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z' fill='%2306202b'/%3E%3Ccircle cx='8.5' cy='14' r='1.3' fill='%2322d3ee'/%3E%3Ccircle cx='15.5' cy='14' r='1.3' fill='%2322d3ee'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/web/assets/app.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="14" rx="3"></rect>
+            <path d="M4 11h16"></path><circle cx="8.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"></circle>
+            <circle cx="15.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"></path>
+            <path d="M7 20l-1 2M17 20l1 2"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>公交调度指挥中心</h1>
+          <p>多线路班次调度 · 线路概览</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="badge" id="seed-badge" title="服务起盘可控种子">种子 —</span>
+        <span class="badge badge-version" id="version-badge">排班 v—</span>
+        <span class="clock" id="clock">--:--:--</span>
+        <a class="btn btn-primary" href="/wall.html" id="enter-wall">进入调度墙
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+    </header>
+
+    <section class="stat-strip" id="stat-strip" aria-label="排班总览">
+      <div class="stat-card"><span class="stat-value" id="stat-routes">—</span><span class="stat-label">主干/环线/支线线路</span></div>
+      <div class="stat-card"><span class="stat-value" id="stat-trips">—</span><span class="stat-label">全天计划班次</span></div>
+      <div class="stat-card"><span class="stat-value" id="stat-peak">—</span><span class="stat-label">同线峰值并发班次</span></div>
+      <div class="stat-card stat-card-warn"><span class="stat-value" id="stat-control">—</span><span class="stat-label">管制挂起线路</span></div>
+      <div class="stat-card stat-card-danger"><span class="stat-value" id="stat-cap0">—</span><span class="stat-label">机动运力清零线路</span></div>
+    </section>
+
+    <main class="panel table-panel">
+      <div class="panel-head">
+        <div>
+          <h2>线路概览表</h2>
+          <p class="panel-sub">点击任意线路进入调度墙，懒载甘特排布包；点选班次色块即可下发车次临调。</p>
+        </div>
+        <div class="table-tools">
+          <input type="search" id="route-search" class="search" placeholder="搜索线路 / 站点…" aria-label="搜索线路" />
+          <span class="hint" id="row-count">—</span>
+        </div>
+      </div>
+      <div class="table-wrap" id="table-wrap">
+        <div class="loading-row" id="loading">
+          <span class="spinner" aria-hidden="true"></span> 正在以可控种子铺就全天排班…
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>单机运行 · 零第三方前端依赖 · 种子可复现</span>
+      <span>首屏仅加载线路概览；甘特排布包与临调端在进入调度墙后按需加载</span>
+    </footer>
+  </div>
+  <script type="module" src="/web/assets/overview.js"></script>
+</body>
+</html>
